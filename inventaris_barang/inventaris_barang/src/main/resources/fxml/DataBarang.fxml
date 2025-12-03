@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane 
+    xmlns="http://javafx.com/javafx"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.inventaris.controller.DataBarangPeminjamController"
+    style="-fx-background-color: #F5E6D3;">
+
+    <!-- TOP BAR -->
+    <top>
+        <VBox>
+
+            <!-- BAR ATAS -->
+           
+
+            <!-- SIMAK + SEARCH + NAVIGATION -->
+            <VBox spacing="20" style="-fx-padding: 30;">
+
+                <!-- TITLE + SEARCH -->
+                <HBox spacing="30" alignment="CENTER_LEFT">
+                    <Label fx:id="lblSimak" text="SIMAK"
+                           onMouseClicked="#handleDashboard"
+                           style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #6A5436; -fx-cursor: hand;"/>
+
+                    <TextField fx:id="txtSearch" promptText="pencarian"
+                               prefHeight="40" prefWidth="800"
+                               style="-fx-background-color: #D9CBC1; -fx-background-radius: 10; -fx-font-size: 16px; -fx-padding: 10;"/>
+
+                    <Button text="🔍 Cari" onAction="#handleSearch"
+                            style="-fx-background-color: #8C6E63; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                </HBox>
+
+                <!-- NAVIGATION -->
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <Button fx:id="btnDashboard" text="Dashboard"
+                            onAction="#handleDashboard"
+                            style="-fx-background-color: #D9CBC1; -fx-background-radius: 25;
+                                   -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand;"
+                            prefWidth="180" prefHeight="50"/>
+
+                    <Button fx:id="btnPeminjaman" text="Peminjaman"
+                            onAction="#handlePeminjaman"
+                            style="-fx-background-color: #D9CBC1; -fx-background-radius: 25;
+                                   -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand;"
+                            prefWidth="180" prefHeight="50"/>
+
+                    <Button fx:id="btnLaporan" text="Laporan"
+                            onAction="#handleLaporan"
+                            style="-fx-background-color: #D9CBC1; -fx-background-radius: 25;
+                                   -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand;"
+                            prefWidth="180" prefHeight="50"/>
+
+                    <Button fx:id="btnBarang" text="Data Barang"
+                            style="-fx-background-color: #D9CBC1; -fx-background-radius: 25;
+                                   -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand;"
+                            prefWidth="180" prefHeight="50"/>
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </top>
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <ScrollPane fitToWidth="true">
+        <VBox spacing="15" style="-fx-background-color: #6A5436; -fx-padding: 20; -fx-pref-width: 250;">
+            <Label text="Data Barang" 
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-underline: true;"/>
+
+            <VBox spacing="8">
+                <Label text="LEMBAGA" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="filterLembaga" promptText="Semua Lembaga"
+                          prefHeight="35" style="-fx-background-color: white;"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="BEM" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="filterBEM" promptText="Semua BEM"
+                          prefHeight="35" style="-fx-background-color: white;"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="PILIH HIMPUNAN" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="filterHimpunan" promptText="Semua Himpunan"
+                          prefHeight="35" style="-fx-background-color: white;"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="PILIH UKM" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="filterUKM" promptText="Semua UKM"
+                          prefHeight="35" style="-fx-background-color: white;"/>
+            </VBox>
+
+            <Separator/>
+
+            <Button text="🔍 Terapkan Filter" onAction="#handleApplyFilter"
+                    style="-fx-background-color: #D9CBC1; -fx-background-radius: 8;"/>
+
+            <Button text="🔄 Reset Filter" onAction="#handleResetFilter"
+                    style="-fx-background-color: #8C6E63; -fx-text-fill: white; -fx-background-radius: 8;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-padding: 10;">
+                <Label text="ℹ️ Total Barang" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                <Label fx:id="lblTotalBarang" text="0 items" 
+                       style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            </VBox>
+
+        </VBox>
+        </ScrollPane>
+    </left>
+
+    <!-- CENTER – CATALOG -->
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="20" style="-fx-padding: 30;">
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Urutkan:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="sortCombo" prefWidth="150"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblResultCount" text="Menampilkan 0 barang" />
+                </HBox>
+
+                <FlowPane fx:id="catalogGrid" hgap="20" vgap="20"/>
+
+                <VBox fx:id="emptyState" visible="false" alignment="CENTER" spacing="15">
+                    <Label text="📦" style="-fx-font-size: 64px;"/>
+                    <Label text="Tidak ada barang ditemukan"/>
+                    <Label text="Coba gunakan filter yang berbeda"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
